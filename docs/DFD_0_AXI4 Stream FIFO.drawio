@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15" version="29.4.0">
+  <diagram name="Page-1" id="a7Bt4edUK_iP0uSlVqF-">
+    <mxGraphModel dx="1550" dy="953" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-1" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="External Master&#xa;(Producer)" vertex="1">
+          <mxGeometry height="78" width="172" x="20" y="89" as="geometry" />
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-2" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="External Slave&#xa;(Consumer)" vertex="1">
+          <mxGeometry height="78" width="162" x="1335" y="67" as="geometry" />
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-3" parent="1" style="rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;" value="1.0 Write Control&#xa;Input Manager / Bouncer" vertex="1">
+          <mxGeometry height="63" width="209" x="339" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-4" parent="1" style="rounded=1;whiteSpace=wrap;arcSize=50;strokeWidth=2;" value="3.0 Read Control&#xa;FWFT Logic / Butler" vertex="1">
+          <mxGeometry height="63" width="174" x="1007" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-5" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;" value="2.0 Dual-Port BRAM&#xa;Storage Array" vertex="1">
+          <mxGeometry height="104" width="153" x="697" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-6" edge="1" parent="1" source="zpJkRUmZt1UzU-V2NyQa-1" style="curved=1;startArrow=none;endArrow=block;exitX=1;exitY=0.3;entryX=0;entryY=0.24;rounded=0;" target="zpJkRUmZt1UzU-V2NyQa-3" value="s_axis_tdata&#xa;s_axis_tvalid">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="266" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-7" edge="1" parent="1" source="zpJkRUmZt1UzU-V2NyQa-3" style="curved=1;startArrow=none;endArrow=block;exitX=0;exitY=0.76;entryX=1;entryY=0.69;rounded=0;" target="zpJkRUmZt1UzU-V2NyQa-1" value="s_axis_tready">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="266" y="156" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-8" edge="1" parent="1" source="zpJkRUmZt1UzU-V2NyQa-3" style="curved=1;startArrow=none;endArrow=block;exitX=0.99;exitY=0;entryX=0;entryY=0.5;rounded=0;" target="zpJkRUmZt1UzU-V2NyQa-5" value="Write Address&#xa;Write Data&#xa;Write Enable">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="622" y="72" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-9" edge="1" parent="1" source="zpJkRUmZt1UzU-V2NyQa-4" style="curved=1;startArrow=none;endArrow=block;exitX=0;exitY=0.49;entryX=1;entryY=0.66;rounded=0;" target="zpJkRUmZt1UzU-V2NyQa-5" value="Read Address&#xa;Read Enable">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="928" y="106" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-10" edge="1" parent="1" source="zpJkRUmZt1UzU-V2NyQa-5" style="curved=1;startArrow=none;endArrow=block;exitX=1;exitY=0.34;entryX=0.06;entryY=-0.01;rounded=0;" target="zpJkRUmZt1UzU-V2NyQa-4" value="Raw Data&#xa;(1-cycle delay)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="928" y="38" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-11" edge="1" parent="1" source="zpJkRUmZt1UzU-V2NyQa-3" style="curved=1;dashed=1;dashPattern=2 3;startArrow=none;endArrow=block;exitX=0.98;exitY=1;entryX=0.11;entryY=0.99;rounded=0;" target="zpJkRUmZt1UzU-V2NyQa-4" value="empty_i&#xa;(Status Flag)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="622" y="184" />
+              <mxPoint x="928" y="184" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-12" edge="1" parent="1" source="zpJkRUmZt1UzU-V2NyQa-4" style="curved=1;startArrow=none;endArrow=block;exitX=1;exitY=0.44;entryX=0;entryY=0.46;rounded=0;" target="zpJkRUmZt1UzU-V2NyQa-2" value="m_axis_tdata&#xa;m_axis_tvalid">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1258" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zpJkRUmZt1UzU-V2NyQa-13" edge="1" parent="1" source="zpJkRUmZt1UzU-V2NyQa-2" style="curved=1;startArrow=none;endArrow=block;exitX=0;exitY=0.83;entryX=1;entryY=0.91;rounded=0;" target="zpJkRUmZt1UzU-V2NyQa-4" value="m_axis_tready">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1258" y="156" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

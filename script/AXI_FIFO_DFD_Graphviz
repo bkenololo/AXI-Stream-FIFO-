@@ -1,0 +1,51 @@
+digraph AXI_FIFO_Architecture {
+	nodesep=0.8 rankdir=LR ranksep=1.2 spliens=ortho
+	node [fillcolor=white fontname=Helvetica fontsize=10 shape=box style=filled]
+	edge [fontname=Helvetica fontsize=9]
+	subgraph cluster_producer {
+		color=gray label=External style=dashed
+		prod [label="Producer
+(Master)" fillcolor="#dcedc8" shape=rect]
+	}
+	subgraph cluster_write {
+		bgcolor="#e3f2fd" color=black label="1.0 Write Control & Status" style=solid
+		wr_logic [label="Write FSM &
+Handshake Logic" fillcolor="#bbdefb"]
+		wr_ptr [label=wr_ptr_reg fillcolor="#fff9c4"]
+		count [label=fifo_count_reg fillcolor="#fff9c4"]
+	}
+	subgraph cluster_bram {
+		bgcolor="#f3e5f5" color=black label="2.0 BRAM Storage" style=solid
+		bram [label="Dual-Port BRAM
+(Memory Core)" fillcolor="#e1bee7" shape=cylinder width=1.5]
+	}
+	subgraph cluster_read {
+		bgcolor="#ffe0b2" color=black label="3.0 Read Control & Skid Buffer" style=solid
+		rd_ptr [label=rd_ptr_reg fillcolor="#fff9c4"]
+		rd_logic [label="FWFT Butler FSM" fillcolor="#ffccbc"]
+		skid_buf [label="Skid Buffer
+(Data & Valid Reg)" fillcolor="#fff9c4"]
+	}
+	subgraph cluster_consumer {
+		color=gray label=External style=dashed
+		cons [label="Consumer
+(Slave)" fillcolor="#dcedc8" shape=rect]
+	}
+	prod -> bram [label=s_axis_tdata color=blue penwidth=2.0]
+	bram -> skid_buf [label=bram_dout color=blue penwidth=2.0]
+	skid_buf -> cons [label=m_axis_tdata color=blue penwidth=2.0]
+	prod -> wr_logic [label=s_axis_tvalid]
+	wr_logic -> prod [label=s_axis_tready]
+	wr_logic -> wr_ptr [label="wr_handshake (Enable)"]
+	wr_logic -> count [label="+1"]
+	wr_ptr -> bram [label=bram_wr_addr]
+	wr_logic -> bram [label=bram_wr_en]
+	rd_logic -> bram [label=bram_rd_en]
+	rd_ptr -> bram [label=bram_rd_addr]
+	count -> rd_logic [label=fifo_empty]
+	cons -> rd_logic [label=m_axis_tready]
+	rd_logic -> skid_buf [label="Update Valid/Data"]
+	skid_buf -> cons [label=m_axis_tvalid]
+	rd_logic -> rd_ptr [label=Enable]
+	rd_logic -> count [label=-1]
+}
